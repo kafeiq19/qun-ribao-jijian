@@ -2,8 +2,8 @@
 name: qun-ribao-jijian
 description: >
   把微信群聊天记录整理成「精简 | 极简版」日报并输出白底卡片长图 PNG。
-  用户只给群名和时间时，先用本机 WeFlow HTTP API 导出 jsonl，再做图。
-  触发：群聊日报、精简版、极简版、群日报 png、做成 png、WeFlow、jsonl、某段时间的日报、/qun-ribao-jijian。
+  用户只给群名和时间时，先用本机 WeFlow 或 Alpha 的 HTTP API 导出 jsonl，再做图。
+  触发：群聊日报、精简版、极简版、群日报 png、做成 png、WeFlow、Alpha、jsonl、某段时间的日报、/qun-ribao-jijian。
 ---
 
 # 群聊日报 · 精简 | 极简版
@@ -18,7 +18,7 @@ description: >
 
 **已有导出目录或 `.jsonl`：** 直接用，跳到第 1 步。
 
-**只给了群名（和时间）：** 调 WeFlow API。细节见 `references/weflow.md`。
+**只给了群名（和时间）：** 跑导出脚本。接口、令牌、Alpha 菜单都在 `references/weflow.md`。不要另写临时导出，也不要改打 `/api/v1/messages`。
 
 ```bash
 python <this-skill>/scripts/export_weflow.py --group "<群名>" --start YYYY-MM-DD --end YYYY-MM-DD
@@ -26,7 +26,7 @@ python <this-skill>/scripts/export_weflow.py --group "<群名>" --start YYYY-MM-
 
 stdout 里的 `jsonl` 路径交给下一步。时间没说就不要加 `--start/--end`（脚本默认今天）。重名群看 stdout 候选，需要时加 `--talker xxx@chatroom`。
 
-连不上 API：告诉用户打开 WeFlow 并启动「API 服务」。不要假装已经从微信里拉到记录。
+脚本失败时，把 stderr 告诉用户，并按 `references/weflow.md` 处理。不要假装已经从微信里拉到记录。
 
 ### 1. 解析记录
 
@@ -58,4 +58,4 @@ python <this-skill>/scripts/render_png.py --html "<export-dir>/{群名}_日报_{
 
 ## 缺依赖时
 
-`pip install jinja2 playwright`。本机已有 Chrome 即可。WeFlow 必须在跑且 API 已开。
+`pip install jinja2 playwright`。本机已有 Chrome 即可。WeFlow 或 Alpha 必须在跑，且本机 HTTP API 已开。
